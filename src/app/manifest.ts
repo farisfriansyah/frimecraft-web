@@ -1,29 +1,17 @@
 import type { MetadataRoute } from "next";
-import { getFrontendSettings } from "@/lib/public-api";
-import { buildAbsoluteUrl } from "@/lib/seo";
 
-export default async function manifest(): Promise<MetadataRoute.Manifest> {
-  const settings = await getFrontendSettings().catch(() => null);
-  const name = settings?.siteTitle || "Frimecraft";
-  const description =
-    settings?.seoDescription ||
-    settings?.siteDescription ||
-    "Frimecraft digital profile, portfolio showcase, and journal.";
-  const themeColor = settings?.themeColor || "#2f55d4";
-  const startUrl = buildAbsoluteUrl("/", settings);
-
+export default function manifest(): MetadataRoute.Manifest {
   return {
-    id: startUrl,
-    name,
-    short_name: name,
-    description,
-    start_url: startUrl,
-    scope: buildAbsoluteUrl("/", settings),
+    id: "/",
+    name: "Frimecraft",
+    short_name: "Frimecraft",
+    description: "Frimecraft digital profile, portfolio showcase, and journal.",
+    start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: "#f2f4f6",
-    theme_color: themeColor,
+    theme_color: "#2f55d4",
     orientation: "portrait",
-    lang: settings?.defaultLocale?.startsWith("id") ? "id" : "en",
     categories: ["portfolio", "business", "design", "productivity"],
     icons: [
       {

@@ -73,7 +73,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
   return (
     <main className={`${styles.pageRoot} mx-auto flex w-full flex-1 flex-col`}>
       <JsonLdScript data={portfolioJsonLd} />
-      <PortfolioBackLink dictionary={dictionary} />
+      <PortfolioBackLink dictionary={dictionary} locale={locale} />
       <PortfolioHero
         title={portfolio.title}
         workForName={portfolio.workFor?.name || null}

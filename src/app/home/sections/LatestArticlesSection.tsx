@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { PublicArticleListItem } from "@/types/public-api";
 import type { AppDictionary, AppLocale } from "@/lib/i18n";
+import { withLocalePath } from "@/lib/i18n";
 import { SectionHeader } from "@/components/ui/section-header";
 import styles from "../home.module.css";
 
@@ -17,7 +18,7 @@ export function LatestArticlesSection({ items, dictionary, locale }: LatestArtic
         eyebrow={dictionary.homePage.latestUpdate}
         title={dictionary.homePage.latestArticlesTitle}
         actions={(
-          <Link href="/articles" className="text-sm font-semibold text-[color:var(--accent)]">
+          <Link href={withLocalePath(locale, "/articles")} className="text-sm font-semibold text-[color:var(--accent)]">
             {dictionary.common.seeAll}
           </Link>
         )}
@@ -34,7 +35,7 @@ export function LatestArticlesSection({ items, dictionary, locale }: LatestArtic
             </p>
             <h3 className="mt-3 text-lg font-semibold leading-snug text-[color:var(--ink)]">{article.title}</h3>
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[color:var(--muted)]">{article.excerpt || dictionary.common.noExcerpt}</p>
-            <Link href={`/articles/${article.slug}`} className="mt-3 inline-block text-sm font-semibold text-[color:var(--accent-strong)]">
+            <Link href={withLocalePath(locale, `/articles/${article.slug}`)} className="mt-3 inline-block text-sm font-semibold text-[color:var(--accent-strong)]">
               {dictionary.common.readMore}
             </Link>
           </article>

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Pagination, PublicPortfolio } from "@/types/public-api";
+import { PortfolioImage } from "@/components/content/PortfolioImage";
 import { useInfiniteAutoLoad } from "@/hooks/use-infinite-auto-load";
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary, withLocalePath } from "@/lib/i18n";
 import { fetchPortfolios } from "@/lib/portfolio-client";
 import { deduplicatePortfolios } from "@/lib/portfolio-dedupe";
 
@@ -53,7 +54,8 @@ export function InfinitePortfoliosGrid({
   featured,
   locale,
 }: InfinitePortfoliosGridProps) {
-  const dictionary = getDictionary(locale || "id");
+  const resolvedLocale = locale || "id";
+  const dictionary = getDictionary(resolvedLocale);
   const [items, setItems] = useState(() => deduplicatePortfolios(initialItems));
   const [pagination, setPagination] = useState(initialPagination);
   const [loadError, setLoadError] = useState(false);
@@ -109,8 +111,16 @@ export function InfinitePortfoliosGrid({
         {items.map((item) => (
           <article key={item.id} className="group min-w-0">
             {item.imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.imageUrl} alt={item.title} loading="lazy" decoding="async" className="h-48 w-full rounded-2xl object-cover transition-transform duration-300 group-hover:scale-[1.015]" />
+              <div className="h-48 overflow-hidden rounded-2xl bg-[#f0f1f5]">
+                <PortfolioImage
+                  src={item.imageUrl}
+                  alt={item.title}
+                  width={640}
+                  height={384}
+                  sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 24rem"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+              </div>
             ) : (
               <div className="flex h-48 items-center justify-center rounded-2xl bg-[#f0f1f5] text-sm text-[color:var(--muted)]">{dictionary.common.noPreviewImage}</div>
             )}
@@ -123,7 +133,7 @@ export function InfinitePortfoliosGrid({
               <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[color:var(--muted)]">{item.description || dictionary.common.noDescription}</p>
               <div className="mt-3 flex flex-wrap gap-4">
                 {item.slug ? (
-                  <Link href={`/portfolios/${item.slug}`} className="inline-block text-sm font-semibold text-[color:var(--accent)]">
+                  <Link href={withLocalePath(resolvedLocale, `/portfolios/${item.slug}`)} prefetch={false} className="inline-block text-sm font-semibold text-[color:var(--accent)]">
                     {dictionary.common.viewDetails}
                   </Link>
                 ) : null}
@@ -158,7 +168,7 @@ export function InfinitePortfoliosGrid({
         <p>
           {statusText}
           <span className="ml-2">
-            <Link href="/" className="font-semibold text-[color:var(--accent)]">{dictionary.common.backToHome}</Link>
+            <Link href={withLocalePath(resolvedLocale, "/")} className="font-semibold text-[color:var(--accent)]">{dictionary.common.backToHome}</Link>
           </span>
         </p>
         {hasMore ? (

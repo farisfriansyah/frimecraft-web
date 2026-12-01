@@ -161,7 +161,7 @@ export default async function Home() {
         dictionary={dictionary}
         locale={locale}
       />
-      <FeaturedPortfoliosSection items={featuredPortfolios} dictionary={dictionary} />
+      <FeaturedPortfoliosSection items={featuredPortfolios} dictionary={dictionary} locale={locale} />
       <LatestArticlesSection items={latestArticles} dictionary={dictionary} locale={locale} />
       <HireMeSection dictionary={dictionary} />
     </main>

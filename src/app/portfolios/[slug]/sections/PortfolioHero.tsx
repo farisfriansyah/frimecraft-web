@@ -1,4 +1,5 @@
 import type { AppDictionary } from "@/lib/i18n";
+import { PortfolioImage } from "@/components/content/PortfolioImage";
 
 type PortfolioHeroProps = {
   title: string;
@@ -22,10 +23,12 @@ export function PortfolioHero({ title, workForName, workAtName, authorName, imag
       </header>
 
       {imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <PortfolioImage
           src={imageUrl}
           alt={title}
+          width={1600}
+          height={1000}
+          sizes="(max-width: 1152px) 100vw, 72rem"
           className="mt-8 h-auto max-h-[38rem] w-full rounded-2xl object-cover"
         />
       ) : null}
