@@ -34,7 +34,7 @@ export async function fetchPortfolios(
   return {
     items: deduplicatePortfolios(payload.data.map((item) => ({
       ...item,
-      imageUrl: item.imageUrl?.startsWith("/api/public/portfolio-images?")
+      imageUrl: item.imageUrl?.startsWith("/api/public/portfolio-images/")
         ? item.imageUrl
         : item.imageUrl ? new URL(item.imageUrl, window.location.origin).href : null,
     }))),

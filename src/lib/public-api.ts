@@ -18,7 +18,7 @@ export function getPublicApiBaseUrl() {
 function getPortfolioImageProxyPath(filename: string) {
   if (!filename || filename === "." || filename === ".." || /[\\/]/.test(filename)) return null;
 
-  return `/api/public/portfolio-images?filename=${encodeURIComponent(filename)}`;
+  return `/api/public/portfolio-images/${encodeURIComponent(filename)}`;
 }
 
 export function normalizeImageUrl(value: string | null): string | null {
@@ -41,6 +41,12 @@ export function normalizeImageUrl(value: string | null): string | null {
   const uploadIndex = parsedUrl.pathname.lastIndexOf(uploadPrefix);
   if (uploadIndex !== -1) {
     return getPortfolioImageProxyPath(parsedUrl.pathname.slice(uploadIndex + uploadPrefix.length));
+  }
+
+  const proxyImagePrefix = "/api/public/portfolio-images/";
+  const proxyImageIndex = parsedUrl.pathname.lastIndexOf(proxyImagePrefix);
+  if (proxyImageIndex !== -1) {
+    return getPortfolioImageProxyPath(parsedUrl.pathname.slice(proxyImageIndex + proxyImagePrefix.length));
   }
 
   if (

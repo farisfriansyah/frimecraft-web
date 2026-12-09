@@ -34,12 +34,15 @@ Required behavior already configured:
 - locale middleware excludes `/frime-admin`
 - admin public API points to `/frime-admin/api/public`
 - `output: "standalone"`
+- `sharp` is installed as a production dependency for optimized portfolio images
 
 Build commands:
 ```powershell
 npm install
 npm run build
 ```
+
+Build the standalone artifact on the same operating system and architecture as the Node.js host so the matching `sharp` native binary is included.
 
 ## Reverse proxy / hosting expectation
 Your hosting must route:

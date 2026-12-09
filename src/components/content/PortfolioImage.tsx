@@ -10,7 +10,7 @@ type PortfolioImageProps = {
 };
 
 function isLocalPortfolioUpload(src: string) {
-  return src.startsWith("/api/public/portfolio-images?filename=");
+  return src.startsWith("/api/public/portfolio-images/");
 }
 
 export function PortfolioImage({ src, alt, width, height, sizes, className }: PortfolioImageProps) {
